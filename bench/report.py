@@ -14,7 +14,7 @@ LABEL = {"laravel-go": "Laravel Go", "laravel-rust": "Laravel Rust", "laravel-ph
          "laravel-php-fpm": "Laravel PHP-FPM", "go-stdlib": "Plain Go"}
 # Charts come in English (README) and French (the blog post): only the words change.
 TEXT = {
-    "en": {"go-stdlib": "Plain Go", "conns": "concurrent connections (log scale)", "app": "application", "idle": "idle",
+    "en": {"go-stdlib": "Plain Go", "conns": "concurrent connections (log scale)", "app": "stack colour: application", "idle": "idle",
            "peak": "peak under load", "MiB": "MiB",
            "Throughput": "Throughput", "Latency": "Latency", "CPU": "CPU", "Memory": "Memory", "Jobs": "Jobs", "Code": "Code", "Build": "Build",
            "t-max": "Peak throughput on the post list, requests per second",
@@ -25,7 +25,7 @@ TEXT = {
            "t-memory": "Anonymous memory idle and at peak load, mebibytes",
            "t-queue": "Jobs processed per second by a single worker",
            "t-radar": "Multi-criteria radar per stack, plain Go dashed for reference"},
-    "fr": {"go-stdlib": "Go sans framework", "conns": "connexions simultanées (échelle log)", "app": "application", "idle": "au repos",
+    "fr": {"go-stdlib": "Go sans framework", "conns": "connexions simultanées (échelle log)", "app": "couleur de la pile : application", "idle": "au repos",
            "peak": "pic sous charge", "MiB": "Mio",
            "Throughput": "Débit", "Latency": "Latence", "CPU": "CPU", "Memory": "Mémoire", "Jobs": "Jobs", "Code": "Code", "Build": "Build",
            "t-max": "Débit maximal sur la liste d'articles, en requêtes par seconde",
@@ -233,8 +233,9 @@ def cpu_chart(summary):
     rows = [(s, summary[s]["scenarios"]["list-rate200"]["app_cpu_ms"], summary[s]["scenarios"]["list-rate200"]["pg_cpu_ms"]) for s in summary]
     vmax = max(a + p for _, a, p in rows)
     scale = (right - left) / vmax
-    body = (f'<rect x="{left}" y="2" width="12" height="12" rx="2" fill="{INK}"/>' + text(left + 18, 13, tr("app"), fill=MUTED)
-            + f'<rect x="{left + 115}" y="2" width="12" height="12" rx="2" fill="#9aa3ad"/>' + text(left + 133, 13, "PostgreSQL", fill=MUTED))
+    stripes = "".join(f'<rect x="{4 * k}" y="2" width="4" height="12" fill="{COLOR[c]}"/>' for k, c in enumerate(("laravel-go", "laravel-rust", "laravel-php-octane")))
+    body = (stripes + text(18, 13, tr("app"), fill=MUTED)
+            + f'<rect x="280" y="2" width="12" height="12" rx="2" fill="#9aa3ad"/>' + text(298, 13, "PostgreSQL", fill=MUTED))
     for i, (stack, app, pg) in enumerate(rows):
         y = top + i * row_h
         body += text(0, y + 16, label(stack))
