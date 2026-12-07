@@ -170,13 +170,13 @@ def svg(width, height, title, body):
             f"<title>{title}</title>{body}</svg>\n")
 
 
-def text(x, y, content, size=14, fill=INK, anchor="start", weight="400"):
+def text(x, y, content, size=15, fill=INK, anchor="start", weight="400"):
     return f'<text x="{x:.1f}" y="{y:.1f}" font-size="{size}" fill="{fill}" text-anchor="{anchor}" font-weight="{weight}">{content}</text>'
 
 
 def bar_chart(rows, unit, title, log=False, digits=0):
     """rows: (stack, value, note). Horizontal bars, label left, value right."""
-    left, right, row_h = 150, 330, 30
+    left, right, row_h = 164, 330, 30
     top = 6
     known = [v for _, v, _ in rows if v]
     vmax = max(known)
@@ -228,7 +228,7 @@ def scaling_chart(summary):
 
 
 def cpu_chart(summary):
-    left, right, row_h, top = 150, 330, 30, 26
+    left, right, row_h, top = 164, 330, 30, 26
     # At a fixed 200 req/s nobody saturates: closed-loop runs inflate PostgreSQL CPU for the fastest stacks.
     rows = [(s, summary[s]["scenarios"]["list-rate200"]["app_cpu_ms"], summary[s]["scenarios"]["list-rate200"]["pg_cpu_ms"]) for s in summary]
     vmax = max(a + p for _, a, p in rows)
@@ -246,7 +246,7 @@ def cpu_chart(summary):
 
 
 def memory_chart(summary):
-    left, right, row_h, top = 150, 330, 30, 26
+    left, right, row_h, top = 164, 330, 30, 26
     vmax = max(e["peak_rss_mb"] for e in summary.values())
     scale = (right - left) / vmax
     body = (f'<rect x="{left}" y="2" width="12" height="12" rx="2" fill="{INK}"/>' + text(left + 18, 13, tr("idle"), fill=MUTED)
@@ -290,7 +290,7 @@ def radar_chart(summary, scores):
             body += text(lx, ly + 5, tr(axis), fill=MUTED, anchor=anchor)
         body += f'<polygon points="{polygon(cx, cy, "go-stdlib")}" fill="none" stroke="{COLOR["go-stdlib"]}" stroke-width="1.5" stroke-dasharray="4 3"/>'
         body += f'<polygon points="{polygon(cx, cy, stack)}" fill="{COLOR[stack]}" fill-opacity="0.25" stroke="{COLOR[stack]}" stroke-width="2"/>'
-        body += text(cx, cy - radius - 26, label(stack), size=15, fill=COLOR[stack], anchor="middle", weight="700")
+        body += text(cx, cy - radius - 26, label(stack), size=16, fill=COLOR[stack], anchor="middle", weight="700")
     rows = math.ceil(len(stacks) / cols)
     return svg(cols * cell_w, rows * cell_h + 16, tr("t-radar"), body)
 
