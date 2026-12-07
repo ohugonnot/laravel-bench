@@ -1,0 +1,48 @@
+name: contract
+
+# Builds each stack and checks it against SPEC.md with bench/contract.py.
+# Load tests are not run here: shared CI runners are too noisy to measure anything.
+on:
+  push:
+  pull_request:
+
+env:
+  # GitHub runners have 4 CPUs: no pinning layout to keep.
+  BENCH_APP_CPUS: 0-3
+  BENCH_LOAD_CPUS: 0-3
+  PG_CPUS: 0-3
+
+jobs:
+  contract:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        stack: [go-stdlib, laravel-go, laravel-rust, laravel-php-octane, laravel-php-fpm]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        if: startsWith(matrix.stack, 'go-') || matrix.stack == 'laravel-go'
+        with:
+          go-version: '1.27.4'
+      - uses: dtolnay/rust-toolchain@stable
+        if: matrix.stack == 'laravel-rust'
+      - uses: Swatinem/rust-cache@v2
+        if: matrix.stack == 'laravel-rust'
+        with:
+          workspaces: apps/laravel-rust
+      - uses: shivammathur/setup-php@v2
+        if: startsWith(matrix.stack, 'laravel-php')
+        with:
+          php-version: '8.4'
+          extensions: pdo_pgsql, pcntl, sockets
+          tools: composer
+      - name: PostgreSQL with the shared data
+        run: db/up.sh --reset
+      - name: Unit tests
+        if: matrix.stack == 'go-stdlib'
+        run: cd apps/go-stdlib && go vet ./... && go test -race ./...
+      - name: Build
+        run: cd apps/${{ matrix.stack }} && ./build.sh
+      - name: Contract
+        run: python3 bench/verify.py ${{ matrix.stack }}
