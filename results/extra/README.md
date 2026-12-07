@@ -29,3 +29,16 @@ Calibration is a fixed Python loop timed on CPU 0 (0.31 s when the laptop is idl
 ## laravel-go-rep4
 
 An extra repetition of Laravel Go, started right after a full Rust release build (calibration 0.387 s, about 25 % slower than idle). Every number came out lower than repetitions 2 and 3, the queue included (171.6 jobs/s). Kept here as a record of how much a warm laptop moves the results.
+
+## Where the CPU goes: Laravel Go, Laravel Rust and plain Go profiled the same way
+
+`bench/profile.sh` runs one stack under [samply](https://github.com/mstange/samply), list at 200 req/s (5 s warm-up, then 30 s), same CPU layout. Binaries were rebuilt with symbols (Go without `-s -w`, Rust with line tables and frame pointers). The profiles are in [profiles/](profiles); open one with `samply load profiles/laravel-go.json.gz`. `bench/profile_cat.py` sums the CPU of the samples whose stack holds a matching frame.
+
+| | Laravel Go | Laravel Rust | Plain Go |
+|---|---|---|---|
+| CPU over the whole profile | 8.83 s | 3.23 s | 2.88 s |
+| Reading rows into models | 1.76 s (`db.scanAll`) | 0.32 s (`FromRow::from_row`, `row::read`, `AnyRow::try_get`, `Decode::decode`) | 0.10 s (`Rows.Scan`) |
+| Memory: allocation and garbage collection | 1.50 s (`mallocgc`, `newobject`, `gcBgMarkWorker`, `gcAssistAlloc`, `bgsweep`) | 0.11 s (mimalloc) | 0.23 s |
+| Both together (overlap counted once) | 3.06 s | 0.43 s | |
+
+The totals keep the campaign's ratios: Laravel Go spends 2.7 times Laravel Rust's CPU (2.6 in the campaign), plain Go a little less than Laravel Rust. Reading rows costs Laravel Go 5.5 times what it costs Laravel Rust. Rows and memory together account for 2.63 s of the 5.60 s gap, close to half. The rest is spread across the framework. These profiles are a separate run at 200 req/s: their percentages differ from the pprof figures quoted for Laravel Go under full load.
