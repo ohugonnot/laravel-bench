@@ -1,0 +1,15 @@
+go.mod
+go.sum
+main.go
+server.go
+validate.go
+queue.go
+validate_test.go
+server_test.go
+build.sh
+run.sh
+worker.sh
+enqueue.sh
+.gitignore
+NOTES.md
+FILES.txt

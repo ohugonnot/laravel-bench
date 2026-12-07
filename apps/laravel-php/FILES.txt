@@ -1,0 +1,30 @@
+Hand-written code of the shared Laravel PHP code base (paths relative to apps/laravel-php/).
+Used by both laravel-php-fpm and laravel-php-octane.
+
+app/Http/Controllers/PostController.php
+app/Http/Controllers/ProbeController.php
+app/Http/Controllers/HealthController.php
+app/Http/Requests/ListPostsRequest.php
+app/Http/Requests/StorePostRequest.php
+app/Http/Resources/UserResource.php
+app/Http/Resources/PostResource.php
+app/Http/Resources/PostDetailResource.php
+app/Http/Resources/CommentResource.php
+app/Http/Resources/CreatedPostResource.php
+app/Models/Post.php
+app/Models/Comment.php
+app/Jobs/PostPublished.php
+app/Console/Commands/BenchEnqueue.php
+routes/api.php
+
+Skeleton files changed by hand:
+bootstrap/app.php        (web routes and /up health replaced by api: routes/api.php, apiPrefix: '')
+composer.json            (laravel/octane added by composer require)
+.gitignore               (frankenphp binary)
+
+Skeleton files deleted:
+routes/web.php
+database/migrations/0001_01_01_000000_create_users_table.php
+
+Generated, not counted: config/octane.php (octane:install), composer.lock, the frankenphp binary.
+Build helper (not application code): prepare.sh

@@ -1,0 +1,13 @@
+Application code: shared with laravel-php-octane, see ../laravel-php/FILES.txt
+
+Contestant files (paths relative to apps/laravel-php-fpm/):
+Dockerfile
+opcache.ini
+fpm-pool.conf
+nginx.conf.template
+build.sh
+run.sh
+worker.sh
+enqueue.sh
+NOTES.md
+FILES.txt
