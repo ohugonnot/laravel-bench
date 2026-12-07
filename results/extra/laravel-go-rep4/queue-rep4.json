@@ -1,0 +1,16 @@
+{
+ "stack": "laravel-go",
+ "rep": 4,
+ "jobs": 20000,
+ "queued_seen": 20000,
+ "left": 0,
+ "enqueue_s": 15.38,
+ "drain_s": 116.53,
+ "jobs_per_s": 171.6,
+ "worker_cpu_s": 23.16,
+ "pg_cpu_s": 15.19,
+ "worker_peak_rss_kb": 9288,
+ "tables": [
+  "jobs"
+ ]
+}

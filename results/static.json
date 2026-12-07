@@ -1,0 +1,52 @@
+{
+ "laravel-go": {
+  "hand_written": {
+   "files": 15,
+   "code_lines": 323,
+   "test_files": 0,
+   "test_lines": 0
+  },
+  "clean_build_s": 15.5,
+  "incremental_build_s": 0.2,
+  "artifact_mb": 36.8,
+  "dependencies": 115
+ },
+ "laravel-rust": {
+  "hand_written": {
+   "files": 16,
+   "code_lines": 281,
+   "test_files": 0,
+   "test_lines": 0
+  },
+  "clean_build_s": 62.1,
+  "incremental_build_s": 3.9,
+  "artifact_mb": 40.7,
+  "dependencies": 404
+ },
+ "laravel-php": {
+  "hand_written": {
+   "files": 15,
+   "code_lines": 268,
+   "test_files": 0,
+   "test_lines": 0
+  },
+  "clean_build_s": 2.1,
+  "incremental_build_s": 0.0,
+  "dependencies": 80,
+  "vendor_mb": 30.1,
+  "fpm_image_mb": 185.1,
+  "frankenphp_binary_mb": 187.6
+ },
+ "go-stdlib": {
+  "hand_written": {
+   "files": 4,
+   "code_lines": 544,
+   "test_files": 2,
+   "test_lines": 69
+  },
+  "clean_build_s": 6.0,
+  "incremental_build_s": 0.2,
+  "artifact_mb": 11.3,
+  "dependencies": 15
+ }
+}
