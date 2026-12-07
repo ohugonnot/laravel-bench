@@ -42,6 +42,14 @@ jobs:
       - name: Unit tests
         if: matrix.stack == 'go-stdlib'
         run: cd apps/go-stdlib && go vet ./... && go test -race ./...
+      # Octane's own download calls the GitHub API without a token and hits the rate limit on shared runners.
+      - name: FrankenPHP binary
+        if: matrix.stack == 'laravel-php-octane'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download v1.14.1 --repo php/frankenphp --pattern frankenphp-linux-x86_64-gnu --output apps/laravel-php/frankenphp
+          chmod +x apps/laravel-php/frankenphp
       - name: Build
         run: cd apps/${{ matrix.stack }} && ./build.sh
       - name: Contract
