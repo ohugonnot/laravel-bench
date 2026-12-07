@@ -42,3 +42,24 @@ An extra repetition of Laravel Go, started right after a full Rust release build
 | Both together (overlap counted once) | 3.06 s | 0.43 s | |
 
 The totals keep the campaign's ratios: Laravel Go spends 2.7 times Laravel Rust's CPU (2.6 in the campaign), plain Go a little less than Laravel Rust. Reading rows costs Laravel Go 5.5 times what it costs Laravel Rust. Rows and memory together account for 2.63 s of the 5.60 s gap, close to half. The rest is spread across the framework. Rust inlines aggressively: part of its row decoding may be counted in the calling function and escape the patterns above, so the 0.32 s may be an underestimate and the 5.5 ratio somewhat high. Even at twice that, Laravel Go would still pay about 3 times more. The binaries are rebuilt copies (symbols, and frame pointers for Rust), not the exact campaign binaries. These profiles are a separate run at 200 req/s: their percentages differ from the pprof figures quoted for Laravel Go under full load.
+
+## A pool of 20 connections capped Laravel Go and Laravel Rust
+
+The campaign caps every connection pool at 20 (`DB_MAX_CONNECTIONS`, see SPEC.md). At full load, Laravel Go and Laravel Rust then stop before their 8 cores: requests wait for a free connection, and PostgreSQL is not saturated either. Both frameworks default to 10: [go.laravel.com v0.2.0 config/database.go:107](https://github.com/laravel/go-framework/blob/v0.2.0/config/database.go#L107), laravel-rust-core 0.2.0 `src/config/database.rs` line 303.
+
+[`bench/pool_ab.py`](../../bench/pool_ab.py) runs each stack with 20 then 64 connections, alternated so a drift of the machine favours neither size: list at 128 connections for 15 s after a 10 s warm-up, three rounds, two runs ([pool-ab-run1.json](pool-ab-run1.json), [pool-ab.json](pool-ab.json)). Best of the six measurements per cell, because on this laptop an outside slowdown only ever lowers a result:
+
+| Stack | Pool 20 | Pool 64 | Gain |
+|---|---|---|---|
+| Laravel Go | 6,682 req/s (5.8 cores, PostgreSQL 2.9) | 8,111 req/s (7.2 cores, PostgreSQL 4.0) | +21 % |
+| Laravel Rust | 7,436 req/s (3.7 cores, PostgreSQL 3.1) | 13,221 req/s (5.7 cores, PostgreSQL 5.8) | +78 % |
+| Go without framework | 13,789 req/s (3.5 cores, PostgreSQL 7.3) | 14,241 req/s (3.5 cores, PostgreSQL 8.0) | +3 % |
+
+- At 20, Laravel Go reaches 90 % of Laravel Rust, as in the campaign (89 %). At 64, 61 %.
+- Laravel Go nearly fills its 8 cores at 64: it is now limited by its own CPU cost per request.
+- Plain Go gains nothing: PostgreSQL is already saturated at 20.
+- Laravel Rust at 64 is not stable: two runs out of six reach 12,400 to 13,200 req/s, the others stay between 7,200 and 8,800 with PostgreSQL burning the same CPU. I did not find the cause, so the gap at 64 is a ceiling seen twice, not a median.
+
+Measurements are redone when the CPU calibration before or after them is slow (`CALIBRATION_MAX` in the script). The first run had no such check: its second round shows the host slowing down (calibration up to 1.54 s against 0.33 s idle), and slowdowns shorter than a calibration still slip through.
+
+[pool-64-campaign/](pool-64-campaign) is a full campaign rerun with 64 connections, after a reboot. Not used: with an unchanged configuration, php-fpm's PostgreSQL CPU per request went from 6.19 ms to 16 ms, and Octane fell from 1,570 to 727 req/s across repetitions. Rerunning `db/up.sh` recreates the databases and drops the jobs tables of Laravel Rust and Laravel PHP: run their migrations again before a campaign.

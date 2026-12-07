@@ -64,7 +64,11 @@ func openPool(ctx context.Context, url string) (*pgxpool.Pool, error) {
 	if err != nil {
 		return nil, fmt.Errorf("parse database url: %w", err)
 	}
-	cfg.MaxConns = 20
+	maxConns, err := strconv.Atoi(getenv("DB_MAX_CONNECTIONS", "20"))
+	if err != nil || maxConns < 1 {
+		return nil, fmt.Errorf("DB_MAX_CONNECTIONS must be a positive integer")
+	}
+	cfg.MaxConns = int32(maxConns)
 
 	pool, err := pgxpool.NewWithConfig(ctx, cfg)
 	if err != nil {

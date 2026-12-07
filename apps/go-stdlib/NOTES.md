@@ -2,7 +2,7 @@
 
 ## Versions
 
-Go 1.27.4 (`GOTOOLCHAIN=go1.27.4`, set in build.sh), `github.com/jackc/pgx/v5` v5.13.0 (pgxpool, `MaxConns = 20`). Nothing else: `net/http` with Go 1.22 route patterns, `encoding/json`, `log/slog`. go.sum lists only pgx's own dependencies.
+Go 1.27.4 (`GOTOOLCHAIN=go1.27.4`, set in build.sh), `github.com/jackc/pgx/v5` v5.13.0 (pgxpool, `MaxConns` from `DB_MAX_CONNECTIONS`, default 20). Nothing else: `net/http` with Go 1.22 route patterns, `encoding/json`, `log/slog`. go.sum lists only pgx's own dependencies.
 
 ## Layout (single package `main`, about 700 lines with tests)
 

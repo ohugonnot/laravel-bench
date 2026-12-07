@@ -1,0 +1,16 @@
+{
+ "stack": "laravel-php-octane",
+ "rep": 2,
+ "jobs": 20000,
+ "queued_seen": 20000,
+ "left": 0,
+ "enqueue_s": 24.61,
+ "drain_s": 137.73,
+ "jobs_per_s": 145.2,
+ "worker_cpu_s": 39.93,
+ "pg_cpu_s": 34.88,
+ "worker_peak_rss_kb": 60320,
+ "tables": [
+  "jobs"
+ ]
+}

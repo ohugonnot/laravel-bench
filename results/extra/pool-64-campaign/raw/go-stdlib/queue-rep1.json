@@ -1,0 +1,16 @@
+{
+ "stack": "go-stdlib",
+ "rep": 1,
+ "jobs": 20000,
+ "queued_seen": 20000,
+ "left": 0,
+ "enqueue_s": 0.14,
+ "drain_s": 40.05,
+ "jobs_per_s": 499.4,
+ "worker_cpu_s": 12.93,
+ "pg_cpu_s": 9.81,
+ "worker_peak_rss_kb": 7480,
+ "tables": [
+  "jobs"
+ ]
+}

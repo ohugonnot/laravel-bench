@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Starts PostgreSQL 18 pinned to physical cores 4-7 (PG_CPUS overrides) and (re)creates one database per stack from a template.
+# Starts PostgreSQL 18 pinned to CPUs 8-15 (PG_CPUS overrides) and (re)creates one database per stack from a template.
 set -euo pipefail
 cd "$(dirname "$0")"
 

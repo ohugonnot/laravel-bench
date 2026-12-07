@@ -14,7 +14,7 @@ One small blog API, written idiomatically in each stack, against the same Postgr
 
 - **Idiomatic first.** Write the code the framework's docs teach: its router, its validation, its ORM with eager loading, its queue. Do not hand-write SQL in a framework app unless its docs say that is the way. The point is to measure what a normal developer gets.
 - **Production mode.** Release builds, debug off, caches warmed (PHP: `composer install --no-dev -o`, `config:cache`, `route:cache`, opcache on).
-- **Database.** `DB_HOST=127.0.0.1 DB_PORT=55432 DB_USERNAME=bench DB_PASSWORD=bench`, database from the table above. Connection pool max 20 where the stack has a pool.
+- **Database.** `DB_HOST=127.0.0.1 DB_PORT=55432 DB_USERNAME=bench DB_PASSWORD=bench`, database from the table above. Connection pool max 20 where the stack has a pool (`DB_MAX_CONNECTIONS`). See results/extra for 20 against 64.
 - **Shared tables are already there** (`users`, `posts`, `comments`, created by `db/schema.sql`). Do **not** create or migrate them. A stack may migrate only its own extra tables (jobs, failed_jobs, cache, sessions...).
 - **No auth, no sessions, no CSRF, no Inertia** on these routes: plain JSON API.
 - Each app lives in `apps/<id>/` with:

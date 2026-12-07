@@ -1,0 +1,470 @@
+[
+ {
+  "stack": "laravel-go",
+  "pool": 20,
+  "machine": {
+   "calibration_s": 0.323,
+   "on_mains": true
+  },
+  "c32": {
+   "rps": 6667.6,
+   "success": 1.0,
+   "app_cores": 5.73,
+   "pg_cores": 2.74
+  },
+  "c128": {
+   "rps": 5842.9,
+   "success": 1.0,
+   "app_cores": 5.91,
+   "pg_cores": 2.93
+  },
+  "attempt": 1,
+  "machine_after": {
+   "calibration_s": 0.334,
+   "on_mains": true
+  },
+  "round": 1
+ },
+ {
+  "stack": "laravel-go",
+  "pool": 64,
+  "machine": {
+   "calibration_s": 0.32,
+   "on_mains": true
+  },
+  "c32": {
+   "rps": 5720.7,
+   "success": 1.0,
+   "app_cores": 6.31,
+   "pg_cores": 3.22
+  },
+  "c128": {
+   "rps": 7806.4,
+   "success": 1.0,
+   "app_cores": 6.64,
+   "pg_cores": 3.75
+  },
+  "attempt": 1,
+  "machine_after": {
+   "calibration_s": 0.309,
+   "on_mains": true
+  },
+  "round": 1
+ },
+ {
+  "stack": "laravel-rust",
+  "pool": 20,
+  "machine": {
+   "calibration_s": 0.347,
+   "on_mains": true
+  },
+  "c32": {
+   "rps": 1729.4,
+   "success": 1.0,
+   "app_cores": 4.01,
+   "pg_cores": 3.74
+  },
+  "c128": {
+   "rps": 6621.5,
+   "success": 1.0,
+   "app_cores": 3.64,
+   "pg_cores": 3.13
+  },
+  "attempt": 2,
+  "machine_after": {
+   "calibration_s": 0.323,
+   "on_mains": true
+  },
+  "round": 1
+ },
+ {
+  "stack": "laravel-rust",
+  "pool": 64,
+  "machine": {
+   "calibration_s": 0.347,
+   "on_mains": true
+  },
+  "c32": {
+   "rps": 9037.6,
+   "success": 1.0,
+   "app_cores": 3.81,
+   "pg_cores": 3.7
+  },
+  "c128": {
+   "rps": 7212.0,
+   "success": 1.0,
+   "app_cores": 5.47,
+   "pg_cores": 5.78
+  },
+  "attempt": 1,
+  "machine_after": {
+   "calibration_s": 0.32,
+   "on_mains": true
+  },
+  "round": 1
+ },
+ {
+  "stack": "go-stdlib",
+  "pool": 20,
+  "machine": {
+   "calibration_s": 0.325,
+   "on_mains": true
+  },
+  "c32": {
+   "rps": 9224.2,
+   "success": 1.0,
+   "app_cores": 3.53,
+   "pg_cores": 7.25
+  },
+  "c128": {
+   "rps": 13574.7,
+   "success": 1.0,
+   "app_cores": 3.51,
+   "pg_cores": 7.2
+  },
+  "attempt": 1,
+  "machine_after": {
+   "calibration_s": 0.304,
+   "on_mains": true
+  },
+  "round": 1
+ },
+ {
+  "stack": "go-stdlib",
+  "pool": 64,
+  "machine": {
+   "calibration_s": 0.325,
+   "on_mains": true
+  },
+  "c32": {
+   "rps": 14211.6,
+   "success": 1.0,
+   "app_cores": 3.65,
+   "pg_cores": 7.8
+  },
+  "c128": {
+   "rps": 11821.5,
+   "success": 1.0,
+   "app_cores": 3.55,
+   "pg_cores": 7.96
+  },
+  "attempt": 1,
+  "machine_after": {
+   "calibration_s": 0.341,
+   "on_mains": true
+  },
+  "round": 1
+ },
+ {
+  "stack": "laravel-go",
+  "pool": 20,
+  "machine": {
+   "calibration_s": 0.309,
+   "on_mains": true
+  },
+  "c32": {
+   "rps": 5941.4,
+   "success": 1.0,
+   "app_cores": 5.72,
+   "pg_cores": 2.73
+  },
+  "c128": {
+   "rps": 6208.3,
+   "success": 1.0,
+   "app_cores": 5.74,
+   "pg_cores": 2.88
+  },
+  "attempt": 1,
+  "machine_after": {
+   "calibration_s": 0.37,
+   "on_mains": true
+  },
+  "round": 2
+ },
+ {
+  "stack": "laravel-go",
+  "pool": 64,
+  "machine": {
+   "calibration_s": 0.328,
+   "on_mains": true
+  },
+  "c32": {
+   "rps": 7485.5,
+   "success": 1.0,
+   "app_cores": 6.27,
+   "pg_cores": 3.22
+  },
+  "c128": {
+   "rps": 5946.1,
+   "success": 1.0,
+   "app_cores": 7.03,
+   "pg_cores": 3.86
+  },
+  "attempt": 3,
+  "machine_after": {
+   "calibration_s": 0.34,
+   "on_mains": true
+  },
+  "round": 2
+ },
+ {
+  "stack": "laravel-rust",
+  "pool": 20,
+  "machine": {
+   "calibration_s": 0.37,
+   "on_mains": true
+  },
+  "c32": {
+   "rps": 6382.0,
+   "success": 1.0,
+   "app_cores": 3.61,
+   "pg_cores": 3.14
+  },
+  "c128": {
+   "rps": 6803.1,
+   "success": 1.0,
+   "app_cores": 3.65,
+   "pg_cores": 3.1
+  },
+  "attempt": 1,
+  "machine_after": {
+   "calibration_s": 0.308,
+   "on_mains": true
+  },
+  "round": 2
+ },
+ {
+  "stack": "laravel-rust",
+  "pool": 64,
+  "machine": {
+   "calibration_s": 0.306,
+   "on_mains": true
+  },
+  "c32": {
+   "rps": 8574.9,
+   "success": 1.0,
+   "app_cores": 3.85,
+   "pg_cores": 3.74
+  },
+  "c128": {
+   "rps": 12381.3,
+   "success": 1.0,
+   "app_cores": 5.05,
+   "pg_cores": 5.26
+  },
+  "attempt": 1,
+  "machine_after": {
+   "calibration_s": 0.319,
+   "on_mains": true
+  },
+  "round": 2
+ },
+ {
+  "stack": "go-stdlib",
+  "pool": 20,
+  "machine": {
+   "calibration_s": 0.307,
+   "on_mains": true
+  },
+  "c32": {
+   "rps": 14233.6,
+   "success": 1.0,
+   "app_cores": 3.59,
+   "pg_cores": 7.2
+  },
+  "c128": {
+   "rps": 13721.1,
+   "success": 1.0,
+   "app_cores": 3.51,
+   "pg_cores": 7.27
+  },
+  "attempt": 1,
+  "machine_after": {
+   "calibration_s": 0.303,
+   "on_mains": true
+  },
+  "round": 2
+ },
+ {
+  "stack": "go-stdlib",
+  "pool": 64,
+  "machine": {
+   "calibration_s": 0.338,
+   "on_mains": true
+  },
+  "c32": {
+   "rps": 13751.3,
+   "success": 1.0,
+   "app_cores": 3.68,
+   "pg_cores": 7.87
+  },
+  "c128": {
+   "rps": 14021.4,
+   "success": 1.0,
+   "app_cores": 3.56,
+   "pg_cores": 7.97
+  },
+  "attempt": 1,
+  "machine_after": {
+   "calibration_s": 0.313,
+   "on_mains": true
+  },
+  "round": 2
+ },
+ {
+  "stack": "laravel-go",
+  "pool": 20,
+  "machine": {
+   "calibration_s": 0.335,
+   "on_mains": true
+  },
+  "c32": {
+   "rps": 5102.6,
+   "success": 1.0,
+   "app_cores": 5.87,
+   "pg_cores": 2.78
+  },
+  "c128": {
+   "rps": 3488.9,
+   "success": 1.0,
+   "app_cores": 6.11,
+   "pg_cores": 2.99
+  },
+  "attempt": 2,
+  "machine_after": {
+   "calibration_s": 0.321,
+   "on_mains": true
+  },
+  "round": 3
+ },
+ {
+  "stack": "laravel-go",
+  "pool": 64,
+  "machine": {
+   "calibration_s": 0.363,
+   "on_mains": true
+  },
+  "c32": {
+   "rps": 2968.6,
+   "success": 1.0,
+   "app_cores": 6.63,
+   "pg_cores": 3.15
+  },
+  "c128": {
+   "rps": 6544.0,
+   "success": 1.0,
+   "app_cores": 6.6,
+   "pg_cores": 3.69
+  },
+  "attempt": 2,
+  "machine_after": {
+   "calibration_s": 0.312,
+   "on_mains": true
+  },
+  "round": 3
+ },
+ {
+  "stack": "laravel-rust",
+  "pool": 20,
+  "machine": {
+   "calibration_s": 0.325,
+   "on_mains": true
+  },
+  "c32": {
+   "rps": 5170.9,
+   "success": 1.0,
+   "app_cores": 3.69,
+   "pg_cores": 3.26
+  },
+  "c128": {
+   "rps": 7147.7,
+   "success": 1.0,
+   "app_cores": 3.63,
+   "pg_cores": 3.09
+  },
+  "attempt": 1,
+  "machine_after": {
+   "calibration_s": 0.344,
+   "on_mains": true
+  },
+  "round": 3
+ },
+ {
+  "stack": "laravel-rust",
+  "pool": 64,
+  "machine": {
+   "calibration_s": 0.336,
+   "on_mains": true
+  },
+  "c32": {
+   "rps": 8000.8,
+   "success": 1.0,
+   "app_cores": 3.96,
+   "pg_cores": 3.87
+  },
+  "c128": {
+   "rps": 8337.2,
+   "success": 1.0,
+   "app_cores": 5.49,
+   "pg_cores": 5.78
+  },
+  "attempt": 1,
+  "machine_after": {
+   "calibration_s": 0.317,
+   "on_mains": true
+  },
+  "round": 3
+ },
+ {
+  "stack": "go-stdlib",
+  "pool": 20,
+  "machine": {
+   "calibration_s": 0.308,
+   "on_mains": true
+  },
+  "c32": {
+   "rps": 13820.5,
+   "success": 1.0,
+   "app_cores": 3.58,
+   "pg_cores": 7.17
+  },
+  "c128": {
+   "rps": 11144.0,
+   "success": 1.0,
+   "app_cores": 3.52,
+   "pg_cores": 7.24
+  },
+  "attempt": 1,
+  "machine_after": {
+   "calibration_s": 0.391,
+   "on_mains": true
+  },
+  "round": 3
+ },
+ {
+  "stack": "go-stdlib",
+  "pool": 64,
+  "machine": {
+   "calibration_s": 0.349,
+   "on_mains": true
+  },
+  "c32": {
+   "rps": 12642.1,
+   "success": 1.0,
+   "app_cores": 3.66,
+   "pg_cores": 7.83
+  },
+  "c128": {
+   "rps": 12659.8,
+   "success": 1.0,
+   "app_cores": 3.54,
+   "pg_cores": 7.97
+  },
+  "attempt": 1,
+  "machine_after": {
+   "calibration_s": 0.325,
+   "on_mains": true
+  },
+  "round": 3
+ }
+]

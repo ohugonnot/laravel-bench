@@ -1,0 +1,16 @@
+{
+ "stack": "laravel-rust",
+ "rep": 2,
+ "jobs": 20000,
+ "queued_seen": 20000,
+ "left": 0,
+ "enqueue_s": 40.18,
+ "drain_s": 74.04,
+ "jobs_per_s": 270.1,
+ "worker_cpu_s": 12.25,
+ "pg_cpu_s": 13.16,
+ "worker_peak_rss_kb": 21880,
+ "tables": [
+  "jobs"
+ ]
+}
