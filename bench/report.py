@@ -166,7 +166,7 @@ def markdown(summary, scores):
 
 def svg(width, height, title, body):
     return (f'<svg viewBox="0 0 {width} {height}" xmlns="http://www.w3.org/2000/svg" role="img" '
-            f'style="width:100%;max-width:480px;display:block;margin:0 auto;height:auto;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;">'
+            f'style="width:100%;height:auto;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;">'
             f"<title>{title}</title>{body}</svg>\n")
 
 

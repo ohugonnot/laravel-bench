@@ -20,11 +20,11 @@ Médianes de 3 répétitions, tableau complet dans [results/SUMMARY.md](results/
 | File d'attente, jobs/s avec un worker | 305 | 252 | 140 | 140 | 373 |
 | Build release propre | 15,5 s | 62,1 s | n/a | n/a | 6,0 s |
 
-<img src="results/charts/fr/list-scaling.svg" alt="Requêtes par seconde sur la liste selon le nombre de connexions simultanées" width="480">
+<img src="results/charts/fr/list-scaling.svg" alt="Requêtes par seconde sur la liste selon le nombre de connexions simultanées" width="100%">
 
-<img src="results/charts/fr/cpu-per-request.svg" alt="Millisecondes de CPU par requête de liste à 200 requêtes par seconde" width="480">
+<img src="results/charts/fr/cpu-per-request.svg" alt="Millisecondes de CPU par requête de liste à 200 requêtes par seconde" width="100%">
 
-<img src="results/charts/fr/radar.svg" alt="Radar multicritère par pile" width="480">
+<img src="results/charts/fr/radar.svg" alt="Radar multicritère par pile" width="100%">
 
 Les autres graphiques sont dans [results/charts/fr](results/charts/fr) (versions anglaises dans [results/charts/en](results/charts/en)).
 

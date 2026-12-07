@@ -20,11 +20,11 @@ Medians of 3 repetitions, full table in [results/SUMMARY.md](results/SUMMARY.md)
 | Queue, jobs/s with one worker | 305 | 252 | 140 | 140 | 373 |
 | Clean release build | 15.5 s | 62.1 s | n/a | n/a | 6.0 s |
 
-<img src="results/charts/en/list-scaling.svg" alt="Requests per second on the post list by number of concurrent connections" width="480">
+<img src="results/charts/en/list-scaling.svg" alt="Requests per second on the post list by number of concurrent connections" width="100%">
 
-<img src="results/charts/en/cpu-per-request.svg" alt="CPU milliseconds per list request at 200 requests per second" width="480">
+<img src="results/charts/en/cpu-per-request.svg" alt="CPU milliseconds per list request at 200 requests per second" width="100%">
 
-<img src="results/charts/en/radar.svg" alt="Multi-criteria radar per stack" width="480">
+<img src="results/charts/en/radar.svg" alt="Multi-criteria radar per stack" width="100%">
 
 More charts in [results/charts/en](results/charts/en) (French versions in [results/charts/fr](results/charts/fr)).
 
